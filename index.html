@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Joud Alwasmi</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600&family=Inter:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#f5f3ee; --paper2:#efece4; --ink:#1b1a17; --soft:#55524b; --faint:#8c887f;
+  --line:#dcd8cf; --accent:#0d5c54; --accent2:#b5531f; --card:#fbfaf7;
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{font-family:'Inter',system-ui,sans-serif;background:var(--paper);color:var(--ink);line-height:1.62;-webkit-font-smoothing:antialiased}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:980px;margin:0 auto;padding:0 28px}
+.serif{font-family:'Fraunces',Georgia,serif}
+.mono{font-family:'IBM Plex Mono',monospace}
+.ar{font-family:'Tahoma','Segoe UI',sans-serif}
+
+/* NAV */
+header{position:sticky;top:0;z-index:40;background:rgba(245,243,238,.82);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;height:66px}
+nav .brand{font-family:'Fraunces',serif;font-weight:600;font-size:19px;letter-spacing:-.2px}
+nav ul{display:flex;gap:28px;list-style:none}
+nav ul a{color:var(--soft);font-size:14px;transition:.2s;position:relative}
+nav ul a:hover{color:var(--accent)}
+@media(max-width:760px){nav ul{display:none}}
+
+/* HERO */
+.hero{padding:90px 0 60px}
+.hero .eyebrow{font-family:'IBM Plex Mono',monospace;font-size:13px;letter-spacing:2px;color:var(--accent);text-transform:uppercase;margin-bottom:22px}
+.hero h1{font-family:'Fraunces',serif;font-weight:500;font-size:72px;line-height:1.02;letter-spacing:-1.5px}
+.hero h1 .ar{display:block;font-size:34px;color:var(--faint);font-weight:400;margin-top:10px;letter-spacing:0}
+.hero .role{font-size:21px;color:var(--soft);margin:26px 0 20px;max-width:560px}
+.hero .role b{color:var(--ink);font-weight:600}
+.hero .intro{font-size:17px;color:var(--soft);max-width:600px}
+.hero .cta{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.btn{padding:12px 22px;border-radius:40px;font-size:14px;font-weight:500;transition:.22s;border:1px solid var(--ink)}
+.btn.primary{background:var(--ink);color:var(--paper)}
+.btn.primary:hover{background:var(--accent);border-color:var(--accent)}
+.btn.ghost{border-color:var(--line);color:var(--soft)}
+.btn.ghost:hover{border-color:var(--ink);color:var(--ink)}
+.hero .meta{margin-top:40px;display:flex;gap:34px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:26px}
+.hero .meta div .n{font-family:'Fraunces',serif;font-size:30px;font-weight:600;color:var(--accent)}
+.hero .meta div .l{font-size:13px;color:var(--faint);margin-top:1px}
+@media(max-width:620px){.hero h1{font-size:46px}.hero{padding:56px 0 40px}}
+
+/* SECTION HEADS */
+section{padding:56px 0}
+.head{display:flex;align-items:baseline;gap:16px;margin-bottom:34px}
+.head .num{font-family:'IBM Plex Mono',monospace;font-size:14px;color:var(--accent2)}
+.head h2{font-family:'Fraunces',serif;font-weight:500;font-size:32px;letter-spacing:-.5px}
+.head .ar2{font-size:17px;color:var(--faint)}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.5fr 1fr;gap:46px}
+@media(max-width:760px){.about-grid{grid-template-columns:1fr;gap:28px}}
+.about-grid p{font-size:17px;color:var(--soft);margin-bottom:16px}
+.about-grid p b{color:var(--ink);font-weight:600}
+.sidecard{border-left:2px solid var(--accent);padding-left:22px}
+.sidecard .row{padding:8px 0;border-bottom:1px solid var(--line)}
+.sidecard .row:last-child{border:0}
+.sidecard .k{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--faint);text-transform:uppercase;letter-spacing:1px}
+.sidecard .v{font-size:15px;margin-top:1px}
+
+/* SKILLS */
+.skills-row{display:flex;flex-wrap:wrap;gap:10px 8px;margin-bottom:26px}
+.skill-group{margin-bottom:28px}
+.skill-group h4{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--accent2);text-transform:uppercase;letter-spacing:1px;margin-bottom:12px}
+.tag{border:1px solid var(--line);background:var(--card);padding:7px 15px;border-radius:30px;font-size:14px;color:var(--soft);transition:.2s}
+.tag:hover{border-color:var(--accent);color:var(--accent)}
+
+/* CASES */
+.case{display:grid;grid-template-columns:52px 1fr auto;gap:24px;align-items:start;padding:28px 0;border-top:1px solid var(--line);transition:.2s}
+.case:hover{padding-left:8px}
+.case .idx{font-family:'Fraunces',serif;font-size:26px;color:var(--faint);font-weight:500}
+.case h3{font-family:'Fraunces',serif;font-size:23px;font-weight:600;letter-spacing:-.3px}
+.case .hi-ar{color:var(--faint);font-size:15px;margin:2px 0 10px}
+.case p{color:var(--soft);font-size:15.5px;max-width:640px}
+.case p b{color:var(--ink);font-weight:600}
+.case .tgs{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px}
+.case .tgs span{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--faint);border:1px solid var(--line);padding:3px 9px;border-radius:5px}
+.case .links2{margin-top:14px;display:flex;gap:16px;flex-wrap:wrap}
+.case .links2 a{font-size:13.5px;font-weight:600;color:var(--accent);border-bottom:1px solid var(--accent);padding-bottom:1px;transition:.2s}
+.case .links2 a:hover{color:var(--accent2);border-color:var(--accent2)}
+.case .links2 a::after{content:" ↗";font-weight:400}
+.case .badge{font-family:'IBM Plex Mono',monospace;font-size:11px;font-weight:500;padding:5px 12px;border-radius:30px;white-space:nowrap;letter-spacing:.5px}
+.b-award{background:rgba(181,83,31,.1);color:var(--accent2);border:1px solid rgba(181,83,31,.25)}
+.b-done{background:rgba(13,92,84,.09);color:var(--accent);border:1px solid rgba(13,92,84,.2)}
+@media(max-width:620px){.case{grid-template-columns:1fr;gap:10px}.case .idx{font-size:20px}.case .badge{justify-self:start}}
+
+/* CERTS */
+.certs{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:0 36px}
+.certrow{display:flex;justify-content:space-between;align-items:center;padding:15px 0;border-bottom:1px solid var(--line)}
+.certrow .t{font-size:15px;font-weight:500}
+.certrow .o{font-family:'IBM Plex Mono',monospace;font-size:12px;color:var(--faint)}
+
+/* TIMELINE */
+.tline .row{display:grid;grid-template-columns:200px 1fr;gap:24px;padding:20px 0;border-top:1px solid var(--line)}
+.tline .when{font-family:'IBM Plex Mono',monospace;font-size:13px;color:var(--accent)}
+.tline h4{font-family:'Fraunces',serif;font-size:19px;font-weight:600}
+.tline p{color:var(--soft);font-size:15px;margin-top:4px}
+@media(max-width:620px){.tline .row{grid-template-columns:1fr;gap:4px}}
+
+/* CONTACT */
+.contact{padding:70px 0}
+.contact .big{font-family:'Fraunces',serif;font-size:44px;font-weight:500;letter-spacing:-1px;line-height:1.1;max-width:620px}
+.contact .big .ar{color:var(--faint);font-size:26px}
+.contact .sub{color:var(--soft);font-size:17px;margin:18px 0 30px}
+.contact .links{display:flex;gap:14px;flex-wrap:wrap}
+@media(max-width:620px){.contact .big{font-size:32px}}
+
+footer{border-top:1px solid var(--line);padding:28px 0;color:var(--faint);font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px}
+footer .mono{color:var(--soft)}
+</style>
+</head>
+<body>
+
+<header><div class="wrap"><nav>
+  <div class="brand">Joud Alwasmi</div>
+  <ul>
+    <li><a href="#about">About</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#certs">Certifications</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+</nav></div></header>
+
+<section class="hero"><div class="wrap">
+  <div class="eyebrow">Cybersecurity · Blue Team · Riyadh</div>
+  <h1 class="serif">Joud Alwasmi<span class="ar">جود الوسمي</span></h1>
+  <div class="role">A <b>cybersecurity analyst</b> working where detection meets investigation — SOC operations, SIEM analysis, and digital forensics.</div>
+  <p class="intro">I build detection rules that turn attacker behavior into clear, verifiable alerts, and I approach every incident as a case to be solved end to end. My focus is defensive security and protecting critical national infrastructure.</p>
+  <div class="cta">
+    <a class="btn primary" href="#work">View Work</a>
+    <a class="btn ghost" href="cv.pdf" target="_blank" rel="noopener">Download CV</a>
+    <a class="btn ghost" href="#contact">Get in Touch</a>
+  </div>
+  <div class="meta">
+    <div><div class="n serif">7</div><div class="l">Certifications</div></div>
+    <div><div class="n serif">6</div><div class="l">Projects</div></div>
+    <div><div class="n serif">2</div><div class="l">Awards</div></div>
+    <div><div class="n serif">4.85</div><div class="l">GPA · First Honor</div></div>
+  </div>
+</div></section>
+
+<section id="about"><div class="wrap">
+  <div class="head"><span class="num">01</span><h2 class="serif">About</h2><span class="ar2 ar">نبذة</span></div>
+  <div class="about-grid">
+    <div>
+      <p>I hold a <b>B.Sc. in Technical Engineering – Cybersecurity</b> (GPA 4.85, First Honor). I completed the <b>CyberPro Defense Track</b> at the <b>National Cybersecurity Authority (NCA)</b> — performing alert triage, SIEM-based log analysis, and threat hunting — and I'm currently deepening my <b>digital forensics</b> expertise through Tuwaiq Academy.</p>
+      <p>My craft is <b>detection engineering</b> and <b>Blue Team operations</b>: building, testing, and tuning detection rules, then investigating incidents from first alert to final report.</p>
+      <p class="ar" dir="rtl" style="font-size:16px">متخصّصة في الأمن السيبراني الدفاعي — كشف التهديدات، تحليل الـ SIEM، الاستجابة للحوادث، والأدلة الجنائية الرقمية — مع تركيز على حماية البنية التحتية الوطنية الحرجة.</p>
+    </div>
+    <div class="sidecard">
+      <div class="row"><div class="k">Based in</div><div class="v">Riyadh, Saudi Arabia</div></div>
+      <div class="row"><div class="k">Focus</div><div class="v">SOC · DFIR · Detection</div></div>
+      <div class="row"><div class="k">Languages</div><div class="v">Arabic · English</div></div>
+      <div class="row"><div class="k">Status</div><div class="v" style="color:var(--accent)">Open to opportunities</div></div>
+    </div>
+  </div>
+</div></section>
+
+<section id="skills"><div class="wrap">
+  <div class="head"><span class="num">02</span><h2 class="serif">Skills</h2><span class="ar2 ar">المهارات</span></div>
+  <div class="skill-group"><h4>Detection &amp; SOC</h4><div class="skills-row">
+    <span class="tag">SOC Operations</span><span class="tag">Threat Hunting</span><span class="tag">Detection Engineering</span><span class="tag">Alert Triage</span><span class="tag">MITRE ATT&amp;CK</span><span class="tag">Incident Response (NIST)</span></div></div>
+  <div class="skill-group"><h4>SIEM &amp; Platforms</h4><div class="skills-row">
+    <span class="tag">Wazuh</span><span class="tag">Splunk</span><span class="tag">ELK</span><span class="tag">Sysmon</span><span class="tag">MISP</span><span class="tag">TheHive</span><span class="tag">Cortex</span></div></div>
+  <div class="skill-group"><h4>Digital Forensics</h4><div class="skills-row">
+    <span class="tag">Memory Forensics</span><span class="tag">Mobile Forensics</span><span class="tag">Network Forensics</span><span class="tag">FTK Imager</span><span class="tag">Volatility</span><span class="tag">Magnet AXIOM</span><span class="tag">Chain of Custody</span></div></div>
+  <div class="skill-group"><h4>Networks, Systems &amp; Frameworks</h4><div class="skills-row">
+    <span class="tag">IDS/IPS</span><span class="tag">Firewalls</span><span class="tag">Windows</span><span class="tag">Linux</span><span class="tag">AWS Cloud Security</span><span class="tag">Log Analysis</span></div></div>
+</div></section>
+
+<section id="work"><div class="wrap">
+  <div class="head"><span class="num">03</span><h2 class="serif">Selected Work</h2><span class="ar2 ar">المشاريع</span></div>
+
+  <div class="case">
+    <div class="idx serif">01</div>
+    <div>
+      <h3 class="serif">Government SOC — Wazuh Detection Engineering</h3>
+      <div class="hi-ar ar">مكتبة قواعد كشف لقطاع حكومي</div>
+      <p>Engineered a library of <b>15 custom Wazuh detection rules</b> with Sysmon, mapped to 9 MITRE ATT&amp;CK tactics across a full kill-chain. Built government-focused rules for classified-data monitoring (FIM) and USB exfiltration — each rule live-tested and documented.</p>
+      <div class="tgs"><span>Wazuh</span><span>Sysmon</span><span>MITRE ATT&amp;CK</span></div>
+    </div>
+    <span class="badge b-done">Built &amp; Tested</span>
+  </div>
+
+  <div class="case">
+    <div class="idx serif">02</div>
+    <div>
+      <h3 class="serif">AI SOC Analyst for Wazuh</h3>
+      <div class="hi-ar ar">محلّل أمني ذكي لمنصة Wazuh</div>
+      <p>Built an AI-driven system that turns Wazuh alerts into <b>verifiable incident reports</b> — claim-vs-evidence with SHA-256 chain of custody. 20 custom rules across 7 attack scenarios, mapped to MITRE ATT&amp;CK &amp; ATLAS, with Wazuh monitoring the AI agent itself.</p>
+      <div class="tgs"><span>AI Security</span><span>MITRE ATLAS</span><span>Automation</span></div>
+      <div class="links2"><a href="ai_soc_report.pdf" target="_blank" rel="noopener">View Report</a><a href="https://github.com/janaComa/ai-soc-analyst-wazuh" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+    <span class="badge b-done">Project</span>
+  </div>
+
+  <div class="case">
+    <div class="idx serif">03</div>
+    <div>
+      <h3 class="serif">Cyber Threat Intelligence Platform</h3>
+      <div class="hi-ar ar">منصة استخبارات التهديدات</div>
+      <p>Integrated <b>MISP, TheHive, and Cortex</b> for operational CTI. Analyzed real threat campaigns and simulated an <b>APT incident (MuddyWater / RustyWater)</b> with IOC enrichment, MITRE ATT&amp;CK mapping, and NIST-based response.</p>
+      <div class="tgs"><span>CTI</span><span>MISP</span><span>APT Simulation</span></div>
+      <div class="links2"><a href="cti_report.pdf" target="_blank" rel="noopener">View Report</a></div>
+    </div>
+    <span class="badge b-done">Delivered</span>
+  </div>
+
+  <div class="case">
+    <div class="idx serif">04</div>
+    <div>
+      <h3 class="serif">SaqrTriage</h3>
+      <div class="hi-ar ar">أداة فرز جنائي مفتوحة المصدر</div>
+      <p>An open-source static forensic triage tool for the Blue Team: file identification, IOC extraction, entropy analysis, and forensic reporting.</p>
+      <div class="tgs"><span>Forensics</span><span>Python</span><span>Open-Source</span></div>
+      <div class="links2"><a href="https://github.com/JoudTechie/Static-malware-triage-tool-for-the-Blue-Team-" target="_blank" rel="noopener">GitHub</a></div>
+    </div>
+    <span class="badge b-award">Best Tool</span>
+  </div>
+
+  <div class="case">
+    <div class="idx serif">05</div>
+    <div>
+      <h3 class="serif">Computer Forensics Challenge</h3>
+      <div class="hi-ar ar">تحدي الأدلة الجنائية — قضية سيلفيا</div>
+      <p>Won <b>1st place</b> in the Sylvia Case Investigation — disk and memory analysis, evidence handling, and full forensic reporting under competition conditions.</p>
+      <div class="tgs"><span>Digital Forensics</span><span>Investigation</span></div>
+    </div>
+    <span class="badge b-award">1st Place</span>
+  </div>
+
+  <div class="case">
+    <div class="idx serif">06</div>
+    <div>
+      <h3 class="serif">Home SOC Lab</h3>
+      <div class="hi-ar ar">مختبر مركز عمليات منزلي</div>
+      <p>Built a Splunk lab to simulate attacks and author detection rules — hands-on practice with log analysis, alerting, and SIEM operations.</p>
+      <div class="tgs"><span>Splunk</span><span>SIEM</span><span>Lab</span></div>
+    </div>
+    <span class="badge b-done">Lab</span>
+  </div>
+
+</div></section>
+
+<section id="certs"><div class="wrap">
+  <div class="head"><span class="num">04</span><h2 class="serif">Certifications</h2><span class="ar2 ar">الشهادات</span></div>
+  <div class="certs">
+    <div class="certrow"><span class="t">Security+ (SY0-701)</span><span class="o">CompTIA</span></div>
+    <div class="certrow"><span class="t">CySA+ (CS0-003)</span><span class="o">CompTIA</span></div>
+    <div class="certrow"><span class="t">Network+ (N10-009)</span><span class="o">CompTIA</span></div>
+    <div class="certrow"><span class="t">Linux+ (XK0-005)</span><span class="o">CompTIA</span></div>
+    <div class="certrow"><span class="t">Certified SOC Analyst (CSA)</span><span class="o">EC-Council</span></div>
+    <div class="certrow"><span class="t">Certified Network Defender (CND)</span><span class="o">EC-Council</span></div>
+    <div class="certrow"><span class="t">eCTHP — Threat Hunting Professional</span><span class="o">INE</span></div>
+  </div>
+</div></section>
+
+<section id="timeline"><div class="wrap">
+  <div class="head"><span class="num">05</span><h2 class="serif">Education &amp; Training</h2><span class="ar2 ar">التعليم والتدريب</span></div>
+  <div class="tline">
+    <div class="row"><div class="when">Sep — Dec 2026</div><div><h4 class="serif">Advanced Cybercrime &amp; Digital Forensics Bootcamp</h4><p>Tuwaiq Academy — memory, mobile, network, USB and drone forensics (FTK Imager, Volatility, Magnet AXIOM); chain of custody and malware analysis.</p></div></div>
+    <div class="row"><div class="when">2025 — 2026</div><div><h4 class="serif">CyberPro GDP — Defense Track</h4><p>National Cybersecurity Authority (NCA) — alert triage, SIEM analysis with Splunk &amp; ELK, threat hunting, incident escalation.</p></div></div>
+    <div class="row"><div class="when">2025</div><div><h4 class="serif">Infrastructure Engineering Bootcamp</h4><p>Saudi Digital Academy (SDA) — 520 hours. Networks, servers, and infrastructure operations.</p></div></div>
+    <div class="row"><div class="when">2022 — 2024</div><div><h4 class="serif">B.Sc. Technical Engineering — Cybersecurity</h4><p>Digital Technology College — GPA 4.85 / 5.0, First Honor (Excellent).</p></div></div>
+  </div>
+</div></section>
+
+<section id="contact" class="contact"><div class="wrap">
+  <div class="big serif">Let's build something secure.<br><span class="ar">هل نتعاون؟</span></div>
+  <div class="sub">Open to roles in SOC, Detection Engineering, and Digital Forensics (DFIR).</div>
+  <div class="links">
+    <a class="btn primary" href="mailto:w.wasmi.11@gmail.com">Email</a>
+    <a class="btn ghost" href="https://linkedin.com/in/joud-alwasmi" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn ghost" href="cv.pdf" target="_blank" rel="noopener">Download CV</a>
+    <a class="btn ghost" href="tel:+966541557422">+966 54 155 7422</a>
+  </div>
+</div></section>
+
+<footer><div class="wrap" style="display:flex;justify-content:space-between;width:100%;max-width:980px;margin:0 auto">
+  <span>© 2026 Joud Alwasmi</span>
+  <span class="mono">Cybersecurity · Riyadh</span>
+</div></footer>
+
+</body>
+</html>
